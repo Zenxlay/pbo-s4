@@ -1,0 +1,46 @@
+[
+  {
+    "nama": "Huds",
+    "alamat": "Itenas",
+    "peran": "Hakim",
+    "daftarBaterai": [
+      {
+        "idSertifikat": "CERT-NEW",
+        "lokasiInstalasi": "Garasi",
+        "idBaterai": "BAT-01",
+        "kapasitasDesain": 50.0,
+        "kapasitasSekarang": 20.299999999999997,
+        "daftarElektronik": [
+          {
+            "nama": "TV",
+            "barangid": 1,
+            "konsumsiWatt": 150.0
+          }
+        ],
+        "TIPE_CLASS": "SecondLifeBattery"
+      }
+    ]
+  },
+  {
+    "nama": "Huda",
+    "alamat": "Disitu",
+    "peran": "Pemilik Rumah",
+    "daftarBaterai": [
+      {
+        "idSertifikat": "CERT-NEW",
+        "lokasiInstalasi": "Garasi",
+        "idBaterai": "BAT-1",
+        "kapasitasDesain": 100.0,
+        "kapasitasSekarang": 55.0,
+        "daftarElektronik": [
+          {
+            "nama": "Mesin Cuci",
+            "barangid": 144,
+            "konsumsiWatt": 500.0
+          }
+        ],
+        "TIPE_CLASS": "SecondLifeBattery"
+      }
+    ]
+  }
+]

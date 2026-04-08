@@ -16,10 +16,22 @@ public class User {
         this.daftarBaterai = new ArrayList<>();
     }
 
+    // --- TAMBAHKAN KODE DI BAWAH INI ---
+    
     public String getNama() {
         return this.nama;
     }
+
+    public String getAlamat() { // Tambahkan ini
+        return this.alamat;
+    }
+
+    public String getPeran() { // Tambahkan ini
+        return this.peran;
+    }
     
+    // ----------------------------------
+
     public List<Baterai> getDaftarBaterai() {
         return this.daftarBaterai;
     }
