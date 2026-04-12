@@ -8,13 +8,10 @@ import java.util.List;
 
 public class SistemBateraiUI extends JFrame {
     private List<User> daftarPengguna;
-    private JTable tabelUser;
-    private DefaultTableModel modelUser;
-    private JTable tabelDetail;
-    private DefaultTableModel modelDetail;
+    private JTable tabelUser, tabelDetail;
+    private DefaultTableModel modelUser, modelDetail;
     private JTextArea logArea;
     private JLabel lblDetailStatus;
-
     private User userTerpilih = null;
     private Baterai bateraiTerpilih = null;
 
@@ -22,26 +19,24 @@ public class SistemBateraiUI extends JFrame {
         daftarPengguna = DataManager.muatData();
         if (daftarPengguna == null) daftarPengguna = new ArrayList<>();
 
-        setTitle("Proto EV Battery management");
+        setTitle("Eissentam - Advanced Battery Management System");
         setSize(1100, 750);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
 
-        // --- Header ---
+        // Header
         JPanel panelJudul = new JPanel();
         panelJudul.setBackground(new Color(44, 62, 80));
-        JLabel lblTitle = new JLabel("Kata Huda nanti dulu judulnya", JLabel.CENTER);
+        JLabel lblTitle = new JLabel("EVBATTERY MONITORING", JLabel.CENTER);
         lblTitle.setForeground(Color.WHITE);
         lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 22));
         panelJudul.add(lblTitle);
         add(panelJudul, BorderLayout.NORTH);
 
-        // --- Panel Tengah (Tabel) ---
-        String[] colUser = {"Nama User", "Peran", "Alamat", "Jumlah Baterai"};
-        modelUser = new DefaultTableModel(colUser, 0);
+        // Tabel User
+        modelUser = new DefaultTableModel(new String[]{"Nama User", "Status/Pekerjaan", "Alamat", "Baterai"}, 0);
         tabelUser = new JTable(modelUser);
-        
         tabelUser.getSelectionModel().addListSelectionListener(e -> {
             int row = tabelUser.getSelectedRow();
             if (row != -1 && !e.getValueIsAdjusting()) {
@@ -50,78 +45,130 @@ public class SistemBateraiUI extends JFrame {
             }
         });
 
+        // Panel Detail Baterai
         JPanel panelBawah = new JPanel(new BorderLayout(5, 5));
         lblDetailStatus = new JLabel("Pilih User untuk melihat detail baterai...", JLabel.LEFT);
-        lblDetailStatus.setFont(new Font("Segoe UI", Font.BOLD, 14));
-        panelBawah.add(lblDetailStatus, BorderLayout.NORTH);
-
-        String[] colDetail = {"ID Baterai", "Kapasitas (kWh)", "Status Daya", "Lokasi", "Perangkat Terhubung"};
-        modelDetail = new DefaultTableModel(colDetail, 0);
+        modelDetail = new DefaultTableModel(new String[]{"ID Baterai", "Kapasitas", "Health", "Sertifikasi", "Perangkat"}, 0);
         tabelDetail = new JTable(modelDetail);
-        
         tabelDetail.getSelectionModel().addListSelectionListener(e -> {
             int row = tabelDetail.getSelectedRow();
             if (row != -1 && userTerpilih != null && !e.getValueIsAdjusting()) {
                 bateraiTerpilih = userTerpilih.getDaftarBaterai().get(row);
             }
         });
-
         panelBawah.add(new JScrollPane(tabelDetail), BorderLayout.CENTER);
 
         logArea = new JTextArea(10, 30);
         logArea.setEditable(false);
+        logArea.setFont(new Font("Monospaced", Font.PLAIN, 12));
         logArea.setBackground(new Color(236, 240, 241));
         
         JSplitPane splitBawah = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, panelBawah, new JScrollPane(logArea));
         splitBawah.setDividerLocation(700);
-
         JSplitPane splitUtama = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(tabelUser), splitBawah);
         splitUtama.setDividerLocation(250);
         add(splitUtama, BorderLayout.CENTER);
 
-        // --- Panel Tombol ---
-        JPanel panelTombol = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
+        // Panel Tombol
+        JPanel panelTombol = new JPanel(new GridLayout(2, 1, 5, 5));
+        JPanel b1 = new JPanel(new FlowLayout()); JPanel b2 = new JPanel(new FlowLayout());
         
-        JButton btnAddUser = new JButton("Tambah User");
-        JButton btnAddBat = new JButton("Tambah Baterai");
-        JButton btnAddDev = new JButton("Tambah Elektronik"); // Fix Caption
-        JButton btnSimulasi = new JButton("Mulai Simulasi");    // Fix Caption
-        JButton btnSave = new JButton("Simpan Data");
-        JButton btnExit = new JButton("Keluar");
+        JButton btnAddU = new JButton("Tambah User"); JButton btnDelU = new JButton("Hapus User");
+        JButton btnAddB = new JButton("Tambah Baterai"); JButton btnSert = new JButton("Uji Sertifikasi");
+        JButton btnAddE = new JButton("Tambah Elektronik"); JButton btnSim = new JButton("Mulai Simulasi");
+        JButton btnSave = new JButton("Simpan Data"); JButton btnExit = new JButton("Keluar");
 
-        // Styling Tombol agar teks terlihat jelas
-        btnAddDev.setPreferredSize(new Dimension(150, 30));
-        btnSimulasi.setPreferredSize(new Dimension(150, 30));
-        btnSimulasi.setBackground(new Color(46, 204, 113));
-        btnSimulasi.setForeground(Color.BLACK);
+        JButton[] btns = {btnAddU, btnDelU, btnAddB, btnSert, btnAddE, btnSim, btnSave, btnExit};
+        for (JButton b : btns) {
+            b.setPreferredSize(new Dimension(160, 35));
+            b.setForeground(Color.BLACK); 
+            b.setFont(new Font("SansSerif", Font.BOLD, 12));
+        }
+        btnDelU.setBackground(new Color(231, 76, 60)); 
+        btnSert.setBackground(new Color(155, 89, 182));
+        btnSim.setBackground(new Color(46, 204, 113));
 
-        panelTombol.add(btnAddUser);
-        panelTombol.add(btnAddBat);
-        panelTombol.add(btnAddDev);
-        panelTombol.add(btnSimulasi);
-        panelTombol.add(btnSave);
-        panelTombol.add(btnExit);
+        b1.add(btnAddU); b1.add(btnDelU); b1.add(btnAddB); b1.add(btnSert);
+        b2.add(btnAddE); b2.add(btnSim); b2.add(btnSave); b2.add(btnExit);
+        panelTombol.add(b1); panelTombol.add(b2);
         add(panelTombol, BorderLayout.SOUTH);
 
-        // --- Event Handlers ---
-        btnAddUser.addActionListener(e -> tambahUserDialog());
-        btnAddBat.addActionListener(e -> {
-            if (userTerpilih != null) tambahBateraiDialog(userTerpilih);
-            else JOptionPane.showMessageDialog(this, "Pilih User dulu!");
+        // Handlers
+        btnAddU.addActionListener(e -> {
+            JTextField n = new JTextField(); JTextField a = new JTextField(); JTextField p = new JTextField("Pemilik");
+            if (JOptionPane.showConfirmDialog(this, new Object[]{"Nama:", n, "Alamat:", a, "Status/Pekerjaan:", p}, "User", 2) == 0) {
+                daftarPengguna.add(new User(n.getText(), a.getText(), p.getText())); updateUserTable();
+            }
         });
-
-        btnAddDev.addActionListener(e -> {
-            if (bateraiTerpilih != null) pilihElektronikDialog(bateraiTerpilih);
-            else JOptionPane.showMessageDialog(this, "Pilih Baterai di tabel bawah dulu!");
+        
+        btnDelU.addActionListener(e -> {
+            if (userTerpilih != null) { daftarPengguna.remove(userTerpilih); updateUserTable(); }
         });
-
-        btnSimulasi.addActionListener(e -> jalankanSimulasi());
-
-        btnSave.addActionListener(e -> {
-            DataManager.simpanData(daftarPengguna);
-            JOptionPane.showMessageDialog(this, "Data Berhasil Disimpan!");
+        
+        btnAddB.addActionListener(e -> {
+            if (userTerpilih != null) {
+                String id = "BAT-" + (userTerpilih.getDaftarBaterai().size() + 1);
+                SecondLifeBattery slb = new SecondLifeBattery(id, 100, "Li-Ion", "CERT-NEW", "Garasi");
+                userTerpilih.tambahBaterai(slb); tampilkanBateraiUser(userTerpilih);
+            }
         });
+        
+        btnSert.addActionListener(e -> {
+            if (bateraiTerpilih != null) {
+                bateraiTerpilih.setStatusSertifikasi(bateraiTerpilih.getHealth() >= 80 ? "Layak" : "Tidak Layak");
+                tampilkanBateraiUser(userTerpilih);
+            }
+        });
+        
+        btnAddE.addActionListener(e -> {
+            if (bateraiTerpilih != null) {
+                String[] list = {"TV (150W)", "AC (750W)", "Lampu (20W)", "Mesin Cuci (200W)", "Kulkas (55W)"}; 
+                double[] watts = {150, 750, 20, 200, 55};
+                JComboBox<String> cb = new JComboBox<>(list);
+                if (JOptionPane.showConfirmDialog(this, cb, "Pilih Alat", 2) == 0) {
+                    bateraiTerpilih.tambahBarangElektronik(new BarangElektronik(list[cb.getSelectedIndex()], watts[cb.getSelectedIndex()], 101));
+                    tampilkanBateraiUser(userTerpilih);
+                }
+            }
+        });
+        
+        // --- LOGIKA SIMULASI YANG DIPERBAIKI ---
+        btnSim.addActionListener(e -> {
+            if (bateraiTerpilih == null) {
+                JOptionPane.showMessageDialog(this, 
+                    "Silakan pilih baterai pada tabel detail terlebih dahulu!", 
+                    "Peringatan", 
+                    JOptionPane.WARNING_MESSAGE);
+                return;
+            }
 
+            String jamStr = JOptionPane.showInputDialog(this, 
+                "Durasi (Jam) simulasi untuk " + bateraiTerpilih.getIdBaterai() + ":", "1");
+            
+            if (jamStr != null) {
+                try {
+                    int jam = Integer.parseInt(jamStr);
+                    logArea.append("\n=== SIMULASI " + jam + " JAM (" + bateraiTerpilih.getIdBaterai() + ") ===\n");
+                    
+                    logArea.append(bateraiTerpilih.simulasiKeString(jam));
+                    
+                    tampilkanBateraiUser(userTerpilih);
+                    
+                } catch (NumberFormatException ex) { 
+                    JOptionPane.showMessageDialog(this, 
+                        "Input harus berupa angka bulat!", 
+                        "Error Input", 
+                        JOptionPane.ERROR_MESSAGE); 
+                }
+            }
+        });
+        // ----------------------------------------
+
+        btnSave.addActionListener(e -> { 
+            DataManager.simpanData(daftarPengguna); 
+            JOptionPane.showMessageDialog(this, "Tersimpan!"); 
+        });
+        
         btnExit.addActionListener(e -> System.exit(0));
 
         updateUserTable();
@@ -131,84 +178,34 @@ public class SistemBateraiUI extends JFrame {
     private void updateUserTable() {
         modelUser.setRowCount(0);
         for (User u : daftarPengguna) {
-            modelUser.addRow(new Object[]{u.getNama(), u.getPeran(), u.getAlamat(), u.getDaftarBaterai().size() + " Unit"});
+            modelUser.addRow(new Object[]{u.getNama(), u.getPeran(), u.getAlamat(), u.getDaftarBaterai().size()});
         }
+        modelDetail.setRowCount(0); 
+        userTerpilih = null;
+        bateraiTerpilih = null; // Pastikan baterai yang terpilih juga di-reset saat tabel user diperbarui
     }
 
     private void tampilkanBateraiUser(User user) {
         modelDetail.setRowCount(0);
-        lblDetailStatus.setText("Daftar Baterai milik: " + user.getNama());
         for (Baterai b : user.getDaftarBaterai()) {
-            StringBuilder devStr = new StringBuilder();
-            for (BarangElektronik be : b.getDaftarElektronik()) {
-                devStr.append(be.getNama()).append(", ");
-            }
+            StringBuilder dev = new StringBuilder();
+            for (BarangElektronik be : b.getDaftarElektronik()) dev.append(be.getNama()).append(", ");
             modelDetail.addRow(new Object[]{
-                b.getIdBaterai(), b.getKapasitasDesain(),
-                String.format("%.2f / %.2f kWh", b.getKapasitasSekarang(), b.getKapasitasDesain()),
-                (b instanceof SecondLifeBattery ? "Sistem SL" : "EV"),
-                devStr.toString()
+                b.getIdBaterai(), 
+                String.format("%.1f", b.getKapasitasSekarang()), 
+                b.getHealth() + "%", 
+                b.getStatusSertifikasi(), 
+                dev.toString()
             });
         }
     }
 
-    // DIALOG BARU: Memilih Elektronik (Bukan Input Manual)
-    private void pilihElektronikDialog(Baterai baterai) {
-        // Daftar barang elektronik yang tersedia di sistem
-        String[] daftarNama = {"Smart TV (150W)", "Air Conditioner (750W)", "Kulkas (200W)", "Lampu LED (15W)", "Mesin Cuci (500W)", "Rice Cooker (350W)"};
-        double[] daftarWatt = {150.0, 750.0, 200.0, 15.0, 500.0, 350.0};
-
-        JComboBox<String> comboElektronik = new JComboBox<>(daftarNama);
-        
-        int result = JOptionPane.showConfirmDialog(this, comboElektronik, "Pilih Perangkat untuk " + baterai.getIdBaterai(), JOptionPane.OK_CANCEL_OPTION);
-        
-        if (result == JOptionPane.OK_OPTION) {
-            int index = comboElektronik.getSelectedIndex();
-            String namaMurni = daftarNama[index].split(" \\(")[0];
-            double watt = daftarWatt[index];
-            int idBarang = (int) (Math.random() * 1000); // ID random
-
-            BarangElektronik baru = new BarangElektronik(namaMurni, watt, idBarang);
-            baterai.tambahBarangElektronik(baru);
-            
-            tampilkanBateraiUser(userTerpilih);
-            logArea.append("[SISTEM] " + namaMurni + " berhasil dihubungkan ke " + baterai.getIdBaterai() + "\n");
-        }
-    }
-
-    private void tambahUserDialog() {
-        JTextField fN = new JTextField(); JTextField fA = new JTextField(); JTextField fP = new JTextField("Pemilik Rumah");
-        Object[] m = {"Nama:", fN, "Alamat:", fA, "Peran:", fP};
-        if (JOptionPane.showConfirmDialog(this, m, "User Baru", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
-            daftarPengguna.add(new User(fN.getText(), fA.getText(), fP.getText()));
-            updateUserTable();
-        }
-    }
-
-    private void tambahBateraiDialog(User user) {
-        JTextField fI = new JTextField("BAT-" + (user.getDaftarBaterai().size() + 1));
-        if (JOptionPane.showConfirmDialog(this, fI, "ID Baterai Baru", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
-            SecondLifeBattery slb = new SecondLifeBattery(fI.getText(), 100.0, "Lithium", "CERT-NEW", "Garasi");
-            user.tambahBaterai(slb);
-            tampilkanBateraiUser(user);
-        }
-    }
-
-    private void jalankanSimulasi() {
-        String s = JOptionPane.showInputDialog(this, "Durasi (Jam):", "5");
-        if (s != null) {
-            int jam = Integer.parseInt(s);
-            logArea.append("\n=== MENJALANKAN SIMULASI " + jam + " JAM ===\n");
-            for (User u : daftarPengguna) {
-                u.nyalakanSemuaBaterai(jam);
-            }
-            if (userTerpilih != null) tampilkanBateraiUser(userTerpilih);
-            logArea.append("Simulasi selesai. Cek sisa daya di tabel.\n");
-        }
-    }
-
     public static void main(String[] args) {
-        try { UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName()); } catch (Exception e) {}
+        try { 
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName()); 
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         SwingUtilities.invokeLater(() -> new SistemBateraiUI());
     }
 }

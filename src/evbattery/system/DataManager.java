@@ -56,9 +56,6 @@ public class DataManager {
             .registerTypeAdapter(Baterai.class, new BateraiAdapter()) // <- Ini kuncinya!
             .create();
 
-    // ==========================================
-    // METHOD SIMPAN & MUAT (TETAP SAMA)
-    // ==========================================
 
     public static void simpanData(List<User> daftarPengguna) {
         try (Writer writer = new FileWriter(FILE_NAME)) {

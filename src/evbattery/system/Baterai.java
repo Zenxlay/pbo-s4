@@ -9,6 +9,10 @@ public abstract class Baterai {
     private double kapasitasSekarang;
     private String jenisKimia;
     private List<BarangElektronik> daftarElektronik;
+    
+    // --- Atribut tambahan untuk fitur UI ---
+    private double health = 100.0; 
+    private String statusSertifikasi = "Belum Dicek";
 
     public Baterai(String idBaterai, double kapasitasDesain, String jenisKimia, double kapasitasSekarang) {
         this.idBaterai = idBaterai;
@@ -23,34 +27,55 @@ public abstract class Baterai {
         this.kapasitasSekarang = Math.max(0, this.kapasitasSekarang - kwh);
     }
 
-
     public void tambahBarangElektronik(BarangElektronik barang) {
         this.daftarElektronik.add(barang);
-        System.out.println(barang.getNama() + " berhasil dihubungkan ke baterai " + this.idBaterai);
     }
 
-    public void nyalakanSemuaPerangkat(int durasiJam) {
+    // 1. Method INI dipanggil oleh SistemBateraiUI.java untuk menampilkan hasil ke kotak Log
+    public String simulasiKeString(int durasiJam) {
+        StringBuilder sb = new StringBuilder();
         double totalKwhDibutuhkan = 0;
-        System.out.println("\nMenghitung konsumsi daya untuk " + daftarElektronik.size() + " perangkat selama " + durasiJam + " jam...");
         
+        sb.append("> Analisis Baterai: ").append(idBaterai).append("\n");
+        if (daftarElektronik.isEmpty()) {
+            sb.append("  (Tidak ada perangkat terhubung)\n");
+            return sb.toString();
+        }
+
         for (BarangElektronik barang : daftarElektronik) {
             double kwhPerangkat = barang.konsumsiKwh(durasiJam);
             totalKwhDibutuhkan += kwhPerangkat;
-            System.out.println("- " + barang.getNama() + " menggunakan " + String.format("%.2f", kwhPerangkat) + " kWh");
+            sb.append("  - ").append(barang.getNama()).append(": ").append(String.format("%.2f", kwhPerangkat)).append(" kWh\n");
         }
 
         if (this.kapasitasSekarang >= totalKwhDibutuhkan) {
             dayaBaterai(totalKwhDibutuhkan);
-            System.out.println("Status: Berhasil! Sisa kapasitas baterai: " + String.format("%.2f", getKapasitasSekarang()) + " kWh");
+            sb.append("  Status: BERHASIL. Sisa: ").append(String.format("%.2f", getKapasitasSekarang())).append(" kWh\n");
         } else {
-            System.out.println("Status: Gagal! Kapasitas baterai tidak cukup. (Butuh: " + totalKwhDibutuhkan + " kWh, Tersedia: " + getKapasitasSekarang() + " kWh)");
+            sb.append("  Status: GAGAL! Kurang daya (Butuh: ").append(String.format("%.2f", totalKwhDibutuhkan)).append(" kWh)\n");
         }
+        return sb.toString();
     }
 
-    // --- Getters ---
+    // 2. Method INI dipanggil oleh User.java agar tidak terjadi error "undefined method"
+    public void nyalakanSemuaPerangkat(int durasiJam) {
+        // Method ini menggunakan hasil dari simulasiKeString lalu mencetaknya ke konsol bawah
+        System.out.println(simulasiKeString(durasiJam));
+    }
+
+    // ==========================================
+    // GETTERS & SETTERS LENGKAP
+    // ==========================================
+    
     public String getIdBaterai() { return idBaterai; }
     public double getKapasitasDesain() { return kapasitasDesain; }
     public double getKapasitasSekarang() { return kapasitasSekarang; } 
     public String getJenisKimia() { return jenisKimia; }
     public List<BarangElektronik> getDaftarElektronik() { return daftarElektronik; }
+    
+    // Getters & Setters untuk UI (Health & Sertifikasi)
+    public double getHealth() { return health; }
+    public void setHealth(double health) { this.health = health; }
+    public String getStatusSertifikasi() { return statusSertifikasi; }
+    public void setStatusSertifikasi(String status) { this.statusSertifikasi = status; }
 }

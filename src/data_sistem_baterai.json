@@ -1,27 +1,5 @@
 [
   {
-    "nama": "Huds",
-    "alamat": "Itenas",
-    "peran": "Hakim",
-    "daftarBaterai": [
-      {
-        "idSertifikat": "CERT-NEW",
-        "lokasiInstalasi": "Garasi",
-        "idBaterai": "BAT-01",
-        "kapasitasDesain": 50.0,
-        "kapasitasSekarang": 20.299999999999997,
-        "daftarElektronik": [
-          {
-            "nama": "TV",
-            "barangid": 1,
-            "konsumsiWatt": 150.0
-          }
-        ],
-        "TIPE_CLASS": "SecondLifeBattery"
-      }
-    ]
-  },
-  {
     "nama": "Huda",
     "alamat": "Disitu",
     "peran": "Pemilik Rumah",
@@ -31,7 +9,7 @@
         "lokasiInstalasi": "Garasi",
         "idBaterai": "BAT-1",
         "kapasitasDesain": 100.0,
-        "kapasitasSekarang": 55.0,
+        "kapasitasSekarang": 0.0,
         "daftarElektronik": [
           {
             "nama": "Mesin Cuci",
@@ -39,6 +17,99 @@
             "konsumsiWatt": 500.0
           }
         ],
+        "health": 0.0,
+        "statusSertifikasi": "Tidak Layak",
+        "TIPE_CLASS": "SecondLifeBattery"
+      },
+      {
+        "idSertifikat": "CERT-NEW",
+        "lokasiInstalasi": "Garasi",
+        "idBaterai": "BAT-2",
+        "kapasitasDesain": 100.0,
+        "kapasitasSekarang": 32.5,
+        "daftarElektronik": [
+          {
+            "nama": "AC (750W)",
+            "barangid": 101,
+            "konsumsiWatt": 750.0
+          }
+        ],
+        "health": 90.0,
+        "statusSertifikasi": "Layak",
+        "TIPE_CLASS": "SecondLifeBattery"
+      },
+      {
+        "idSertifikat": "CERT-NEW",
+        "lokasiInstalasi": "Garasi",
+        "idBaterai": "BAT-3",
+        "kapasitasDesain": 100.0,
+        "kapasitasSekarang": 46.1,
+        "daftarElektronik": [
+          {
+            "nama": "AC (750W)",
+            "barangid": 101,
+            "konsumsiWatt": 750.0
+          },
+          {
+            "nama": "Lampu (20W)",
+            "barangid": 101,
+            "konsumsiWatt": 20.0
+          }
+        ],
+        "health": 67.0,
+        "statusSertifikasi": "Tidak Layak",
+        "TIPE_CLASS": "SecondLifeBattery"
+      }
+    ]
+  },
+  {
+    "nama": "Ahmad Jisas",
+    "alamat": "Kampung sawah nomor 67",
+    "peran": "Buruh pabrik",
+    "daftarBaterai": []
+  },
+  {
+    "nama": "Aatrox Darkin",
+    "alamat": "Summoner\u0027s rift",
+    "peran": "Darkin",
+    "daftarBaterai": [
+      {
+        "idSertifikat": "CERT-NEW",
+        "lokasiInstalasi": "Garasi",
+        "idBaterai": "BAT-1",
+        "kapasitasDesain": 100.0,
+        "kapasitasSekarang": 92.5,
+        "daftarElektronik": [
+          {
+            "nama": "TV (150W)",
+            "barangid": 101,
+            "konsumsiWatt": 150.0
+          }
+        ],
+        "health": 100.0,
+        "statusSertifikasi": "Layak",
+        "TIPE_CLASS": "SecondLifeBattery"
+      },
+      {
+        "idSertifikat": "CERT-NEW",
+        "lokasiInstalasi": "Garasi",
+        "idBaterai": "BAT-2",
+        "kapasitasDesain": 100.0,
+        "kapasitasSekarang": 51.55,
+        "daftarElektronik": [
+          {
+            "nama": "AC (750W)",
+            "barangid": 101,
+            "konsumsiWatt": 750.0
+          },
+          {
+            "nama": "Mesin Cuci (200W)",
+            "barangid": 101,
+            "konsumsiWatt": 200.0
+          }
+        ],
+        "health": 100.0,
+        "statusSertifikasi": "Layak",
         "TIPE_CLASS": "SecondLifeBattery"
       }
     ]
