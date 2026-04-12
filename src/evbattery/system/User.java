@@ -4,15 +4,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class User {
-    private String nama;
+	private String nama;
+    private String password;
     private String alamat;
     private String peran;
-    private List<Baterai> daftarBaterai; 
+    private boolean isAdmin;
+    private List<Baterai> daftarBaterai;
 
-    public User(String nama, String alamat, String peran) {
+    public User(String nama, String password, String alamat, String peran, boolean isAdmin) {
         this.nama = nama;
+        this.password = password; 
         this.alamat = alamat;
         this.peran = peran;
+        this.isAdmin = isAdmin; // Inisialisasi role
         this.daftarBaterai = new ArrayList<>();
     }
 
@@ -21,10 +25,16 @@ public class User {
     public String getNama() {
         return this.nama;
     }
+    
+    public String getPassword() {
+        return this.password;
+    }
 
     public String getAlamat() { // Tambahkan ini
         return this.alamat;
     }
+    
+    public boolean isAdmin() { return isAdmin; }
 
     public String getPeran() { // Tambahkan ini
         return this.peran;

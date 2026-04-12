@@ -25,18 +25,23 @@ public class Main {
             String pilihan = scanner.nextLine();
 
             switch (pilihan) {
-                case "1":
-                    // --- Tambah User ---
-                    System.out.print("Masukkan Nama User: ");
-                    String nama = scanner.nextLine();
-                    System.out.print("Masukkan Alamat: ");
-                    String alamat = scanner.nextLine();
-                    System.out.print("Masukkan Peran (misal: Pemilik Rumah): ");
-                    String peran = scanner.nextLine();
-                    
-                    daftarPengguna.add(new User(nama, alamat, peran));
-                    System.out.println("User '" + nama + "' berhasil ditambahkan!");
-                    break;
+	            case "1":
+	                // --- Tambah User ---
+	                System.out.print("Masukkan Nama User: ");
+	                String nama = scanner.nextLine();
+	                
+	                System.out.print("Masukkan Password: ");
+	                String password = scanner.nextLine();
+	                
+	                System.out.print("Masukkan Alamat: ");
+	                String alamat = scanner.nextLine();
+	                System.out.print("Masukkan Peran (misal: Pemilik Rumah): ");
+	                String peran = scanner.nextLine();
+	                
+	                
+	                daftarPengguna.add(new User(nama, password, alamat, peran, false));
+	                System.out.println("User '" + nama + "' berhasil ditambahkan!");
+	                break;
 
                 case "2":
                     // --- Tambah Baterai ---

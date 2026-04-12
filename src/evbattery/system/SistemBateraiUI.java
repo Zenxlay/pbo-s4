@@ -14,9 +14,11 @@ public class SistemBateraiUI extends JFrame {
     private JLabel lblDetailStatus;
     private User userTerpilih = null;
     private Baterai bateraiTerpilih = null;
+    private User currentUser;
 
-    public SistemBateraiUI() {
-        daftarPengguna = DataManager.muatData();
+    public SistemBateraiUI(User loggedInUser) {
+    	this.currentUser = loggedInUser;
+        this.daftarPengguna = DataManager.muatData();
         if (daftarPengguna == null) daftarPengguna = new ArrayList<>();
 
         setTitle("Eissentam - Advanced Battery Management System");
@@ -93,11 +95,24 @@ public class SistemBateraiUI extends JFrame {
         panelTombol.add(b1); panelTombol.add(b2);
         add(panelTombol, BorderLayout.SOUTH);
 
-        // Handlers
+     // Handlers
         btnAddU.addActionListener(e -> {
-            JTextField n = new JTextField(); JTextField a = new JTextField(); JTextField p = new JTextField("Pemilik");
-            if (JOptionPane.showConfirmDialog(this, new Object[]{"Nama:", n, "Alamat:", a, "Status/Pekerjaan:", p}, "User", 2) == 0) {
-                daftarPengguna.add(new User(n.getText(), a.getText(), p.getText())); updateUserTable();
+            JTextField n = new JTextField(); 
+            JPasswordField pass = new JPasswordField(); // Input untuk password
+            JTextField a = new JTextField(); 
+            JTextField p = new JTextField("Pemilik");
+            
+            Object[] pesan = {
+                "Nama:", n, 
+                "Password:", pass, 
+                "Alamat:", a, 
+                "Status/Pekerjaan:", p
+            };
+            
+            if (JOptionPane.showConfirmDialog(this, pesan, "Tambah User Baru", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+                // Masukkan teks password baru ke dalam constructor
+                daftarPengguna.add(new User(n.getText(), new String(pass.getPassword()), a.getText(), p.getText(), false)); 
+                updateUserTable();
             }
         });
         
@@ -162,7 +177,15 @@ public class SistemBateraiUI extends JFrame {
                 }
             }
         });
-        // ----------------------------------------
+        
+        if (!currentUser.isAdmin()) {
+            btnAddU.setVisible(false);
+            btnDelU.setVisible(false);
+            btnSave.setVisible(false); // User biasa tidak boleh mengubah database global
+            lblTitle.setText("EVBATTERY - USER DASHBOARD (" + currentUser.getNama() + ")");
+        } else {
+            lblTitle.setText("EVBATTERY - ADMIN PANEL");
+        }
 
         btnSave.addActionListener(e -> { 
             DataManager.simpanData(daftarPengguna); 
@@ -177,12 +200,25 @@ public class SistemBateraiUI extends JFrame {
 
     private void updateUserTable() {
         modelUser.setRowCount(0);
-        for (User u : daftarPengguna) {
-            modelUser.addRow(new Object[]{u.getNama(), u.getPeran(), u.getAlamat(), u.getDaftarBaterai().size()});
+        
+        if (currentUser.isAdmin()) {
+            // Admin melihat SEMUA orang
+            for (User u : daftarPengguna) {
+                modelUser.addRow(new Object[]{u.getNama(), u.getPeran(), u.getAlamat(), u.getDaftarBaterai().size()});
+            }
+        } else {
+            // User biasa HANYA melihat dirinya sendiri
+            modelUser.addRow(new Object[]{
+                currentUser.getNama(), 
+                currentUser.getPeran(), 
+                currentUser.getAlamat(), 
+                currentUser.getDaftarBaterai().size()
+            });
+            // Auto-select baris pertama agar langsung muncul detail baterainya
+            SwingUtilities.invokeLater(() -> {
+                tabelUser.setRowSelectionInterval(0, 0);
+            });
         }
-        modelDetail.setRowCount(0); 
-        userTerpilih = null;
-        bateraiTerpilih = null; // Pastikan baterai yang terpilih juga di-reset saat tabel user diperbarui
     }
 
     private void tampilkanBateraiUser(User user) {
@@ -206,6 +242,7 @@ public class SistemBateraiUI extends JFrame {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        SwingUtilities.invokeLater(() -> new SistemBateraiUI());
+        User dummyAdmin = new User("TestAdmin", "123", "Sistem", "Admin", true);
+        SwingUtilities.invokeLater(() -> new SistemBateraiUI(dummyAdmin));
     }
 }
